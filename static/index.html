@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>A.M.S-UI — Phinma University of Iloilo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── Video Background ── -->
+  <div class="bg-wrap" aria-hidden="true">
+    <video id="bg-video" autoplay muted loop playsinline preload="auto">
+      <source src="" type="video/mp4">
+    </video>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- ── Toast Notification ── -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <div class="app-shell">
+
+    <!-- ════════════════════════════════════
+         AUTH SECTION
+    ════════════════════════════════════ -->
+    <section id="authSection" class="auth-section">
+
+      <!-- Branding column -->
+      <div class="auth-brand">
+        <div class="brand-logo">
+          <span class="logo-letters">UI</span>
+        </div>
+        <h1 class="brand-title">A.M.S<span class="brand-dash">-</span>UI</h1>
+        <p class="brand-sub">Attendance Monitoring System<br>Phinma University of Iloilo</p>
+        <div class="brand-stripe"></div>
+        <p class="brand-note">
+          Log in using your Student ID.<br>
+          Format: <strong>00-0000-000000</strong>
+        </p>
+      </div>
+
+      <!-- Forms column -->
+      <div class="auth-forms">
+
+        <!-- Login card -->
+        <div id="loginCard" class="glass-card">
+          <div class="card-label">STUDENT / ADMIN LOGIN</div>
+          <h2 class="card-title">Welcome back</h2>
+
+          <form id="loginForm" autocomplete="off">
+            <div class="field-group">
+              <label for="loginId" class="field-label">Student / Admin ID</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="none"><rect x="3" y="5" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="10" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M12 9h3M12 11h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <input id="loginId" name="loginId" type="text" class="field-input"
+                       placeholder="00-0000-000000" autocomplete="off" required>
+              </div>
+            </div>
+            <div id="loginMsg" class="field-msg"></div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary btn-full">
+                <span>Sign In</span>
+                <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="auth-divider"><span>No account?</span></div>
+          <button id="toRegister" class="btn btn-ghost btn-full">Register Student ID</button>
+        </div>
+
+        <!-- Register card -->
+        <div id="registerCard" class="glass-card hidden-card">
+          <div class="card-label">REGISTRATION</div>
+          <h2 class="card-title">Create account</h2>
+          <p class="card-hint">Fill in your details. After registering, go back to login.</p>
+
+          <form id="registerForm" autocomplete="off">
+            <div class="field-group">
+              <label for="fullName" class="field-label">Full Name <span class="field-hint">(Surname First)</span></label>
+              <input id="fullName" name="fullName" type="text" class="field-input"
+                     placeholder="Dela Cruz, Juan Miguel" required>
+            </div>
+            <div class="field-group">
+              <label for="regStudentId" class="field-label">Student ID</label>
+              <input id="regStudentId" name="regStudentId" type="text" class="field-input"
+                     placeholder="00-0000-000000" required>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label for="section" class="field-label">Section</label>
+                <input id="section" name="section" type="text" class="field-input" placeholder="A" required>
+              </div>
+              <div class="field-group">
+                <label for="course" class="field-label">Course</label>
+                <input id="course" name="course" type="text" class="field-input" placeholder="BSIT" required>
+              </div>
+            </div>
+            <div id="regMsg" class="field-msg"></div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Save &amp; Register</button>
+              <button type="button" id="cancelRegister" class="btn btn-ghost">Back to Login</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════
+         DASHBOARD SECTION
+    ════════════════════════════════════ -->
+    <section id="dashSection" class="dash-section hidden">
+
+      <!-- ── QR Gate Overlay (admin only, shown until verified) ── -->
+      <div id="qrGate" class="qr-gate hidden">
+        <div class="qr-gate-box">
+          <div class="qr-gate-header">
+            <div class="qr-gate-icon">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="3" height="3" fill="currentColor"/><rect x="18" y="14" width="3" height="3" fill="currentColor"/><rect x="14" y="18" width="3" height="3" fill="currentColor"/><rect x="18" y="18" width="3" height="3" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <h2 class="qr-gate-title">Admin Verification</h2>
+              <p class="qr-gate-sub">Scan the QR code below with your phone, then enter the password it contains.</p>
+            </div>
+          </div>
+
+          <div class="qr-code-wrap">
+            <img id="qrCodeImg" src="" alt="QR Code" class="qr-code-img">
+            <p class="qr-expiry-note">QR expires in <span id="qrCountdown">5:00</span></p>
+          </div>
+
+          <div class="field-group" style="margin-top:16px">
+            <label for="qrTokenInput" class="field-label">Enter QR Password</label>
+            <input id="qrTokenInput" type="text" class="field-input"
+                   placeholder="Paste or type the password from the QR…" autocomplete="off">
+          </div>
+          <div id="qrMsg" class="field-msg"></div>
+          <div class="btn-row" style="margin-top:16px">
+            <button id="qrVerifyBtn" class="btn btn-primary btn-full">Verify &amp; Enter Dashboard</button>
+          </div>
+          <div style="text-align:center;margin-top:12px">
+            <button id="qrLogoutBtn" class="btn btn-ghost" style="font-size:12px">Cancel &amp; Logout</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Top Nav Bar ── -->
+      <nav class="topnav">
+        <div class="topnav-brand">
+          <div class="nav-logo">UI</div>
+          <span class="nav-title">A.M.S<span class="nav-dash">-</span>UI</span>
+        </div>
+
+        <div class="topnav-center">
+          <div class="searchbar">
+            <svg viewBox="0 0 20 20" fill="none" class="search-icon"><circle cx="9" cy="9" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M13 13l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input id="roomSearch" class="search-input" placeholder="Search rooms…" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="topnav-right">
+          <div class="nav-user" id="navUser">
+            <div class="nav-avatar" id="navAvatar">JD</div>
+            <div class="nav-info">
+              <span class="nav-name" id="navName">Name</span>
+              <span class="nav-id" id="navId">00-0000-000000</span>
+            </div>
+          </div>
+          <!-- Admin Panel button — only visible to verified admins -->
+          <button id="adminPanelBtn" class="icon-btn admin-only hidden" title="Admin Panel">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="16" cy="15" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M16 12.5V13M16 17v.5M13.5 15h.5M18 15h.5M14.3 13.3l.4.4M17.3 16.3l.4.4M14.3 16.7l.4-.4M17.3 13.7l.4-.4" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+          </button>
+          <button id="settingsBtn" class="icon-btn" title="Edit Profile">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M8 2h4l.5 2a6 6 0 011.4.8l1.9-.8L17.5 7l-1.5 1.4a6.1 6.1 0 010 3.2L17.5 13l-1.7 2.9-1.9-.8a6 6 0 01-1.4.8L12 18H8l-.5-2a6 6 0 01-1.4-.8l-1.9.8L2.5 13 4 11.6a6.1 6.1 0 010-3.2L2.5 7l1.7-2.9 1.9.8A6 6 0 017.5 4L8 2z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <button id="logoutBtn" class="icon-btn icon-btn-danger" title="Logout">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M13 4h3a1 1 0 011 1v10a1 1 0 01-1 1h-3M9 14l4-4-4-4M13 10H4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- ── Main Layout ── -->
+      <div class="dash-body">
+
+        <aside class="panel-rooms">
+          <div class="panel-header">
+            <h3 class="panel-title">Available Rooms</h3>
+            <span class="room-badge" id="roomCount">—</span>
+          </div>
+          <div id="roomsList" class="rooms-grid"></div>
+        </aside>
+
+        <main class="panel-main">
+
+          <div id="idleState" class="idle-state">
+            <div class="idle-icon">
+              <svg viewBox="0 0 64 64" fill="none"><rect x="8" y="16" width="48" height="36" rx="6" stroke="currentColor" stroke-width="2.5"/><path d="M8 26h48" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="21" r="2" fill="currentColor"/><circle cx="28" cy="21" r="2" fill="currentColor"/></svg>
+            </div>
+            <p class="idle-text">Select a room to join and track attendance.</p>
+          </div>
+
+          <div id="joinedRoomCard" class="joined-card hidden">
+            <div class="joined-header">
+              <div class="joined-room-info">
+                <div class="joined-room-tag">ACTIVE ROOM</div>
+                <div class="joined-room-name" id="joinedRoomTitle">Room Name</div>
+                <div class="joined-room-meta" id="joinedRoomMeta">Building / Floor</div>
+              </div>
+              <div class="joined-room-count">
+                <span id="liveCount">0</span>
+                <span class="count-label">students</span>
+              </div>
+            </div>
+
+            <div id="roomTimerDisplay" class="timer-banner hidden">
+              <div class="timer-icon">
+                <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="11" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M10 5V3M8 3h4M10 8v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <span id="timerText"></span>
+            </div>
+
+            <div class="joined-actions">
+              <button id="showStudentsBtn" class="btn btn-secondary">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M13 7a3 3 0 11-6 0 3 3 0 016 0zM5 17a7 7 0 0114 0H1a7 7 0 014-6.32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                Students
+              </button>
+              <button id="leaveRoomBtn" class="btn btn-outline">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M13 4h3a1 1 0 011 1v10a1 1 0 01-1 1h-3M9 14l4-4-4-4M13 10H4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Leave Room
+              </button>
+              <button id="roomTimerBtn" class="btn btn-accent admin-only hidden">
+                <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="11" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M10 5V3M8 3h4M10 8v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                Set Timer
+              </button>
+              <button id="saveAttendanceBtn" class="btn btn-primary admin-only hidden">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M4 16l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Save Attendance
+              </button>
+            </div>
+
+            <div id="chatArea" class="notify-log"></div>
+          </div>
+
+        </main>
+      </div>
+
+      <footer class="site-footer">
+        <span>A.M.S-UI — Attendance Monitoring System</span>
+        <span class="footer-dot">·</span>
+        <span>© S.S.G.C.N — All Rights Reserved</span>
+      </footer>
+    </section>
+
+
+    <!-- ════════════════════════════════════
+         MODALS
+    ════════════════════════════════════ -->
+
+    <!-- Settings -->
+    <div id="settingsModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 class="modal-title">Edit Profile</h3>
+          <button id="closeSettings" class="modal-close" aria-label="Close">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <form id="settingsForm">
+          <div class="field-group">
+            <label for="set_fullName" class="field-label">Full Name</label>
+            <input id="set_fullName" class="field-input" required>
+          </div>
+          <div class="field-group">
+            <label for="set_studentId" class="field-label">Student ID</label>
+            <input id="set_studentId" class="field-input" required>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label for="set_section" class="field-label">Section</label>
+              <input id="set_section" class="field-input" required>
+            </div>
+            <div class="field-group">
+              <label for="set_course" class="field-label">Course</label>
+              <input id="set_course" class="field-input" required>
+            </div>
+          </div>
+          <div id="settingsMsg" class="field-msg"></div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <button type="button" id="cancelSettings" class="btn btn-ghost">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Confirm PDF Download -->
+    <div id="confirmModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-box modal-sm">
+        <div class="modal-header">
+          <h3 class="modal-title">Download Attendance PDF</h3>
+          <button id="cancelDownload" class="modal-close" aria-label="Close">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="modal-text">Generates a PDF of all students currently in the room, sorted alphabetically.</p>
+        <label class="check-label">
+          <input id="confirmCheck" type="checkbox">
+          <span class="check-custom"></span>
+          <span>I confirm all students are present and accounted for.</span>
+        </label>
+        <div class="btn-row" style="margin-top:20px">
+          <button id="proceedDownload" class="btn btn-primary" disabled>
+            <svg viewBox="0 0 20 20" fill="none"><path d="M10 3v10M6 9l4 4 4-4M4 17h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download PDF
+          </button>
+          <button id="cancelDownload2" class="btn btn-ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Students List -->
+    <div id="studentsModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-box modal-lg">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title" id="studentsModalTitle">Students in Room</h3>
+            <p class="modal-sub" id="studentsModalCount">0 / 50 students</p>
+          </div>
+          <button id="closeStudents" class="modal-close" aria-label="Close">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div id="studentsList" class="students-list"></div>
+        <div class="btn-row" style="margin-top:16px">
+          <button id="nextPageBtn" class="btn btn-ghost" style="display:none">Next Page</button>
+          <button id="closeStudents2" class="btn btn-ghost">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timer Modal -->
+    <div id="timerModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-box modal-sm">
+        <div class="modal-header">
+          <h3 class="modal-title">Set Room Timer</h3>
+          <button id="closeTimer" class="modal-close" aria-label="Close">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="modal-text">Room will lock for new entries after the timer expires.</p>
+        <div class="field-group">
+          <label for="timerMinutes" class="field-label">Duration (1–30 minutes)</label>
+          <input id="timerMinutes" type="number" class="field-input" min="1" max="30" value="10">
+        </div>
+        <div class="btn-row" style="margin-top:20px">
+          <button id="confirmTimer" class="btn btn-primary">Start Timer</button>
+          <button id="cancelTimer" class="btn btn-ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         ADMIN PANEL MODAL
+    ════════════════════════════════ -->
+    <div id="adminPanelModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-box modal-xl">
+        <div class="modal-header">
+          <h3 class="modal-title">
+            <svg viewBox="0 0 20 20" fill="none" style="width:18px;height:18px;display:inline;vertical-align:middle;margin-right:6px"><path d="M3 5h14M3 10h14M3 15h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Admin Panel
+          </h3>
+          <button id="closeAdminPanel" class="modal-close" aria-label="Close">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <!-- Tab bar -->
+        <div class="admin-tabs">
+          <button class="admin-tab active" data-tab="rooms">
+            <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="8" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8V7a3 3 0 016 0v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Rooms
+          </button>
+          <button class="admin-tab" data-tab="students">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M13 7a3 3 0 11-6 0 3 3 0 016 0zM5 17a7 7 0 0114 0H1a7 7 0 014-6.32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Students
+          </button>
+          <button class="admin-tab" data-tab="admins">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M10 2l1.5 4.5H16l-3.7 2.7 1.4 4.3L10 11 6.3 13.5l1.4-4.3L4 6.5h4.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            Admins
+          </button>
+          <button class="admin-tab" data-tab="exports">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M4 16l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Export Log
+          </button>
+          <button class="admin-tab" data-tab="broadcast">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M3 10a7 7 0 1014 0A7 7 0 003 10zM10 7v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Broadcast
+          </button>
+        </div>
+
+        <!-- Tab: Rooms -->
+        <div class="admin-tab-content" id="tab-rooms">
+          <div class="admin-toolbar">
+            <span class="admin-section-label">Manage Rooms</span>
+            <button id="addRoomBtn" class="btn btn-primary btn-sm">+ Add Room</button>
+          </div>
+          <div id="adminRoomsList" class="admin-list"></div>
+
+          <!-- Add/Edit room inline form -->
+          <div id="roomFormWrap" class="admin-form-wrap hidden">
+            <h4 id="roomFormTitle" class="admin-form-title">Add Room</h4>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label">Room ID <span class="field-hint">(e.g. cl-001)</span></label>
+                <input id="rfId" class="field-input" placeholder="cl-002">
+              </div>
+              <div class="field-group">
+                <label class="field-label">Title</label>
+                <input id="rfTitle" class="field-input" placeholder="CL 002">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Location / Meta</label>
+              <input id="rfMeta" class="field-input" placeholder="CL Building, 2nd Floor">
+            </div>
+            <div id="roomFormMsg" class="field-msg"></div>
+            <div class="btn-row">
+              <button id="roomFormSave" class="btn btn-primary btn-sm">Save</button>
+              <button id="roomFormCancel" class="btn btn-ghost btn-sm">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Students -->
+        <div class="admin-tab-content hidden" id="tab-students">
+          <div class="admin-toolbar">
+            <span class="admin-section-label">All Registered Students</span>
+            <button id="refreshStudentsBtn" class="btn btn-ghost btn-sm">↻ Refresh</button>
+          </div>
+          <div id="adminStudentsList" class="admin-list"></div>
+        </div>
+
+        <!-- Tab: Admins -->
+        <div class="admin-tab-content hidden" id="tab-admins">
+          <div class="admin-toolbar">
+            <span class="admin-section-label">Admin Accounts</span>
+          </div>
+          <div id="adminAdminsList" class="admin-list"></div>
+        </div>
+
+        <!-- Tab: Export Log -->
+        <div class="admin-tab-content hidden" id="tab-exports">
+          <div class="admin-toolbar">
+            <span class="admin-section-label">Attendance Export History</span>
+            <button id="refreshExportsBtn" class="btn btn-ghost btn-sm">↻ Refresh</button>
+          </div>
+          <div id="adminExportsList" class="admin-list"></div>
+        </div>
+
+        <!-- Tab: Broadcast -->
+        <div class="admin-tab-content hidden" id="tab-broadcast">
+          <div class="admin-toolbar">
+            <span class="admin-section-label">Broadcast Message to Room</span>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Target Room <span class="field-hint">(leave blank = all rooms)</span></label>
+            <!-- Custom dropdown replaces native select to fix white bg issue -->
+            <div class="custom-select-wrap" id="broadcastRoomWrap">
+              <button type="button" class="custom-select-btn" id="broadcastRoomBtn">
+                <span id="broadcastRoomLabel">— All Rooms —</span>
+                <svg viewBox="0 0 20 20" fill="none"><path d="M5 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="custom-select-dropdown hidden" id="broadcastRoomDropdown">
+                <div class="custom-select-option selected" data-value="">— All Rooms —</div>
+              </div>
+            </div>
+            <!-- Hidden real value -->
+            <input type="hidden" id="broadcastRoom" value="">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Message</label>
+            <textarea id="broadcastMsg" class="field-input" rows="3"
+                      placeholder="Type a message to send to students…"></textarea>
+          </div>
+          <div id="broadcastStatus" class="field-msg"></div>
+          <div class="btn-row" style="margin-top:12px">
+            <button id="sendBroadcastBtn" class="btn btn-primary">Send Message</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /app-shell -->
+
+  <!-- jsPDF -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <!-- Socket.IO client -->
+  <script src="https://cdn.jsdelivr.net/npm/socket.io-client@4.7.5/dist/socket.io.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
